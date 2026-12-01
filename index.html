@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonardo Fonseca | Portfólio</title>
+  <meta name="description" content="Portfólio de Leonardo O. I. da Fonseca, desenvolvedor BackEnd com foco em ASP.NET, C# e banco de dados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="#inicio">
+        <span id="nome"></span>
+        <span class="cargo" id="cargo"></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a id="link-curriculo" href="#" target="_blank" rel="noopener">Currículo</a>
+        <a id="link-linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#contato">Contato</a>
+        <a id="link-github" href="#" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PÁGINA INICIAL ===== -->
+  <main id="view-home">
+    <section class="band hero" id="inicio">
+      <div class="foto" id="foto" aria-label="Foto de perfil"></div>
+      <div class="hero-texto">
+        <h1 id="titulo"></h1>
+        <div id="bio"></div>
+        <div class="acoes">
+          <a class="btn btn-cheio" href="#projetos">Ver projetos</a>
+          <a class="btn" id="btn-curriculo" href="#" target="_blank" rel="noopener">Baixar currículo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="projetos">
+      <h2>Projetos principais</h2>
+      <div class="grade-projetos" id="lista-projetos"></div>
+    </section>
+
+    <section class="band faixa" id="habilidades">
+      <h2>Habilidades</h2>
+      <div class="grade-hab" id="lista-habilidades"></div>
+    </section>
+
+    <section class="band duas-col" id="trajetoria">
+      <div>
+        <h2>Experiência</h2>
+        <ol class="linha" id="lista-experiencia"></ol>
+      </div>
+      <div>
+        <h2>Formação</h2>
+        <ol class="linha" id="lista-formacao"></ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PÁGINA DO PROJETO (aberta por #projeto-<id>) ===== -->
+  <main id="view-projeto" hidden></main>
+
+  <footer class="band rodape" id="contato">
+    <h2>Contato</h2>
+    <p class="rodape-chamada">Aberto a oportunidades como desenvolvedor BackEnd júnior. Fale comigo:</p>
+    <ul class="contatos" id="lista-contatos"></ul>
+    <p class="assinatura" id="assinatura"></p>
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+/*
+  VOICE: sóbrio e técnico, como um terminal bem configurado.
+  IDEA: a janela de um editor de código; cards e placeholders são "janelas".
+  PICTURE: foto de perfil em destaque e cards com cara de janela de IDE.
+  COLOUR/TYPE: paleta do Leonardo (#000, #1C1C1E, #39383D, #9898A0) e laranja #FE4219 só em destaques; JetBrains Mono.
+  LAYOUT: cabeçalho fixo, hero com foto + bio, grade de projetos, habilidades, trajetória, contato.
+*/
+:root {
+  --preto: #000000;
+  --fundo: #1C1C1E;
+  --cinza: #39383D;
+  --texto2: #9898A0;
+  --texto: #F2F2F4;
+  --laranja: #FE4219;
+  --raio: 10px;
+  --max: 1160px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 15px/1.65 "JetBrains Mono", "Fira Code", Consolas, monospace;
+  overflow-x: clip;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; text-wrap: balance; }
+h1 { font-size: clamp(22px, 3vw, 32px); font-weight: 800; }
+h2 { font-size: 20px; font-weight: 700; color: var(--laranja); }
+h3 { font-size: 16px; font-weight: 700; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 2px solid var(--laranja); outline-offset: 3px; border-radius: 4px; }
+
+.band { padding: clamp(40px, 6vw, 80px) max(5vw, 16px); max-width: calc(var(--max) + 10vw); margin: 0 auto; }
+.faixa { max-width: none; background: var(--preto); }
+.faixa > * { max-width: var(--max); margin-inline: auto; }
+
+/* Cabeçalho */
+.topo { position: sticky; top: 0; z-index: 10; background: rgba(28, 28, 30, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cinza); }
+.topo-in { max-width: calc(var(--max) + 10vw); margin: 0 auto; padding: 14px max(5vw, 16px); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.marca { text-decoration: none; font-weight: 700; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.cargo { color: var(--laranja); }
+.menu { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 700; }
+.menu a { text-decoration: none; padding: 6px 0; position: relative; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 2px; background: var(--laranja); transition: right .2s; }
+.menu a:hover::after { right: 0; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.foto { aspect-ratio: 1; border-radius: 50%; background: var(--cinza) center/cover; display: grid; place-items: center; font-size: clamp(40px, 6vw, 72px); font-weight: 800; color: var(--texto2); box-shadow: 0 0 0 6px var(--fundo), 0 0 0 7px var(--cinza); }
+.hero-texto p { color: var(--texto2); max-width: 64ch; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--texto2); border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; transition: border-color .2s, background .2s; }
+.btn:hover { border-color: var(--texto); }
+.btn-cheio { background: var(--laranja); border-color: var(--laranja); color: var(--preto); }
+.btn-cheio:hover { background: #ff5a35; border-color: #ff5a35; }
+
+/* Janelas (cards e placeholders com cara de editor) */
+.janela { background: var(--preto); border: 1px solid var(--cinza); border-radius: var(--raio); overflow: hidden; }
+.janela-barra { display: flex; gap: 6px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--cinza); color: var(--texto2); font-size: 12px; }
+.janela-barra i { width: 10px; height: 10px; border-radius: 50%; background: var(--cinza); flex: none; }
+.janela-barra span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.placeholder { aspect-ratio: 16 / 9; display: grid; place-items: center; align-content: center; gap: 6px; padding: 16px; text-align: center; color: var(--texto2); font-size: 13px;
+  background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(57, 56, 61, .35) 14px 15px); }
+.placeholder b { color: var(--texto); font-size: 15px; }
+.midia { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+
+/* Projetos */
+.grade-projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 28px; }
+.card { display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: var(--texto2); }
+.card-corpo { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card-corpo h3 { margin: 0; }
+.card-corpo p { color: var(--texto2); margin: 0; font-size: 14px; }
+.card-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.card-acoes .btn { flex: 1; }
+.selo { align-self: flex-start; font-size: 12px; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--laranja); color: var(--laranja); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: 12px; padding: 3px 10px; border-radius: 6px; background: var(--cinza); }
+
+/* Habilidades */
+.grade-hab { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 20px; }
+.hab { background: var(--fundo); border: 1px solid var(--cinza); border-radius: var(--raio); padding: 18px; }
+.hab h3 { color: var(--texto2); font-weight: 500; font-size: 13px; }
+.hab ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hab li { padding: 4px 10px; border-radius: 6px; background: var(--cinza); font-size: 13px; }
+.hab li.foco { background: transparent; box-shadow: inset 0 0 0 1px var(--laranja); color: var(--laranja); font-weight: 700; }
+
+/* Trajetória */
+.duas-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; }
+.linha { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 1px solid var(--cinza); display: grid; gap: 24px; }
+.linha li { position: relative; }
+.linha li::before { content: ""; position: absolute; left: -25px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--fundo); border: 1px solid var(--texto2); }
+.linha h3 { margin: 0; }
+.linha .meta { color: var(--texto2); font-size: 13px; margin-bottom: 6px; }
+.linha p { color: var(--texto2); font-size: 14px; margin: 0; }
+
+/* Página do projeto */
+.voltar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--texto2); text-decoration: none; font-weight: 700; }
+.voltar:hover { color: var(--texto); }
+.proj-topo { display: grid; gap: 16px; margin-bottom: 40px; }
+.proj-topo p { color: var(--texto2); max-width: 70ch; margin: 0; }
+.aviso { font-size: 12px; color: var(--texto2); border-left: 2px solid var(--laranja); padding-left: 10px; }
+.secao { margin-top: 56px; }
+.demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 40px 32px; }
+.demos figure { margin: 0; }
+.demos figcaption { margin-top: 14px; }
+.demos figcaption p { color: var(--texto2); font-size: 14px; margin: 4px 0 0; }
+.demos figure:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; }
+.tabelas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+.tabelas li { padding: 4px 10px; border: 1px solid var(--cinza); border-radius: 6px; font-size: 13px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--cinza); vertical-align: top; }
+th { color: var(--texto2); font-weight: 500; }
+td code { white-space: nowrap; }
+.metodo { font-weight: 800; font-size: 12px; }
+.metodo.GET { color: #7ad1a6; } .metodo.POST { color: var(--laranja); } .metodo.PUT, .metodo.PATCH { color: #f0c060; } .metodo.DELETE { color: #ff7a7a; }
+.aprendi { margin: 0; padding-left: 20px; color: var(--texto2); }
+.aprendi li { margin-bottom: 8px; }
+
+/* Rodapé */
+.rodape { max-width: none; background: var(--preto); border-top: 1px solid var(--cinza); }
+.rodape > * { max-width: var(--max); margin-inline: auto; }
+.rodape-chamada { color: var(--texto2); }
+.contatos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.contatos a { display: block; padding: 14px 16px; border: 1px solid var(--cinza); border-radius: var(--raio); text-decoration: none; transition: border-color .2s; }
+.contatos a:hover { border-color: var(--laranja); }
+.contatos small { display: block; color: var(--texto2); font-size: 12px; }
+.contatos span { overflow-wrap: anywhere; font-weight: 700; }
+.assinatura { color: var(--texto2); font-size: 12px; margin-top: 40px; }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; justify-items: start; }
+  .foto { width: 160px; }
+  table { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+.secao > .janela .placeholder { aspect-ratio: 21 / 9; }
+
+/* Lightbox: clicar num GIF/imagem do projeto abre ampliado */
+#view-projeto img.midia { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 4vh 4vw;
+  background: rgba(0, 0, 0, .65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transition: opacity .2s; cursor: zoom-out; }
+.lightbox.aberto { opacity: 1; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: 100%; max-height: 100%; cursor: default; }
+.lightbox img { max-width: 92vw; max-height: 82vh; width: auto; height: auto; border: 1px solid var(--cinza); border-radius: var(--raio); background: var(--preto); box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.lightbox figcaption { color: var(--texto); font-weight: 700; font-size: 14px; text-align: center; }
+.lightbox-fechar { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--texto2);
+  background: rgba(28, 28, 30, .9); color: var(--texto); font-size: 22px; line-height: 1; cursor: pointer; }
+.lightbox-fechar:hover { border-color: var(--laranja); color: var(--laranja); }
+body.sem-rolagem { overflow: hidden; }
